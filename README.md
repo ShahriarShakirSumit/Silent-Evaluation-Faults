@@ -120,3 +120,18 @@ Each file in `4_run_records/` is one training run. It holds the configuration, t
 the per-round mAP50 of the aggregated model on the held-out split, the per-round client-local metrics,
 which clients the defense accepted and rejected, and the client update norms.
 `6_regenerate/run_manifest.txt` lists the 112 runs.
+
+## Citation
+
+If you use this code or data, please cite the paper:
+
+```bibtex
+@article{sumit2027metric,
+  title   = {When the Metric Cannot See the Failure: Silent Evaluation Faults in {Byzantine}-Robust Federated Learning},
+  author  = {Shahriar Shakir Sumit and Murat Tahtali and Seyedali Mirjalili},
+  journal = {Transactions on Machine Learning Research},
+  issn    = {2835-8856},
+  year    = {2027},
+  url     = {https://openreview.net/forum?id=5KGwMSIngv}
+}
+```
