@@ -11,6 +11,7 @@ from scipy import stats
 
 R = "../4_run_records/"
 OUT = "./figures/"
+os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.size": 11, "axes.labelsize": 12, "axes.titlesize": 12,
                      "legend.fontsize": 10, "xtick.labelsize": 10, "ytick.labelsize": 10,
                      "figure.dpi": 200, "savefig.bbox": "tight", "axes.grid": True,
