@@ -10,7 +10,7 @@ Metrics Categories:
 4. Fairness Metrics (client variance, worst-case)
 5. Communication Efficiency
 
-Author: anonymised for review
+Author: Shahriar Shakir Sumit
 Date: December 15, 2025
 """
 

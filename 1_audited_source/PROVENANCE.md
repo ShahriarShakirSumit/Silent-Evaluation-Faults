@@ -41,8 +41,7 @@ respects.
 ## Changes before release
 
 Identifying paths and strings were replaced, the execution host's IP address was replaced with
-`ANON_IP`, one author docstring was removed, and the method's strategy and screen names were
-changed to `PhotoScreen` and `QualityGate`; the identifiers of its scoring module keep their original
+`ANON_IP`, and the method's strategy and screen names were changed to `PhotoScreen` and `QualityGate`; the identifiers of its scoring module keep their original
 names. Executable logic,
 hyperparameters, constants, and recorded values were not changed. All Python files parse.
 
