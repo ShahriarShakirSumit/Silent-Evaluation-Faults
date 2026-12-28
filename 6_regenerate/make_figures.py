@@ -87,8 +87,9 @@ for i, (a, lab) in enumerate(ATK):
     v = [x for x in v if x is not None]
     ax.scatter([i] * len(v), v, s=42, color="#4a7ebb", alpha=.85, zorder=3)
     ax.plot([i - .22, i + .22], [np.mean(v)] * 2, color="#1f4e79", lw=2, zorder=4)
-    ax.annotate(f"spread\n{max(v)-min(v):.2f}", xy=(i, min(v) - 0.045), ha="center", fontsize=9,
-                color="#333333")
+    below = min(v) > 0.15
+    ax.annotate(f"spread\n{max(v)-min(v):.2f}", xy=(i, min(v) - 0.03 if below else max(v) + 0.03),
+                ha="center", va="top" if below else "bottom", fontsize=9, color="#333333")
 ax.axhline(0.6620, ls=":", color="gray", lw=1.4)
 ax.text(3.42, 0.668, "no attack", fontsize=9, color="gray", ha="right")
 ax.set_xticks(range(len(ATK))); ax.set_xticklabels([l for _, l in ATK])
@@ -123,7 +124,7 @@ ax.scatter([0.5], [0.5], s=90, marker="*", c="yellow", edgecolor="k", zorder=6,
            label="black/white image: $q=0.191$, rejected")
 ax.set_xlabel("$\\mu$  (mean intensity)"); ax.set_ylabel("$\\sigma$")
 ax.set_xlim(0, 1); ax.set_ylim(0, 0.55)
-ax.legend(loc="upper left", fontsize=8, framealpha=.92)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0.83), fontsize=8, framealpha=.92)
 fig.colorbar(im, ax=ax, label="score $q$")
 ax.set_title("Feasible inputs and the accept region")
 fig.savefig(OUT + "fig_feasible.pdf"); plt.close(fig)

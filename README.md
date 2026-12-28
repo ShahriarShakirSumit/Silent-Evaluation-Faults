@@ -9,6 +9,8 @@ metric the pipeline reports, each client's accuracy after its own local training
 the shared model works. The paper gives five tests that would have caught eight of the nine faults,
 and validates them on an independent federated CNN.
 
+A [video presentation](https://youtu.be/-M40WfClG9M) of the paper is available on YouTube.
+
 This repository contains:
 
 - the run records of all 112 training runs in the paper,
