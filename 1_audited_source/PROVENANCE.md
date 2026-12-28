@@ -27,9 +27,6 @@ respects.
    `np.random.normal(0.29, 0.05)` and `np.random.normal(0.19, 0.03)`. Neither version gives the
    screen a measurement of the client's images.
 
-The authors can provide the Action Editor with contemporaneous workspace records privately if
-additional verification of the snapshot is required.
-
 ## Contents
 
 - 30 Python source files
@@ -41,7 +38,7 @@ additional verification of the snapshot is required.
 
 `CLAIMS.md` maps each claim in the paper to a file and a verification command.
 
-## Preparation for review
+## Changes before release
 
 Identifying paths and strings were replaced, the execution host's IP address was replaced with
 `ANON_IP`, one author docstring was removed, and the method's strategy and screen names were
@@ -68,5 +65,5 @@ scripts need NumPy, SciPy, and Matplotlib, and no GPU.
 
 ## Licence
 
-This archive is provided for peer review of the paper. No licence is granted beyond access for
-that purpose; a licence will be attached on publication.
+This repository does not have a licence yet. Please contact the authors before you reuse the code or the
+run records.

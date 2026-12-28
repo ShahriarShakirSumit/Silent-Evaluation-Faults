@@ -87,20 +87,78 @@ Training needs a GPU and:
 pip install "flwr[simulation]==1.24.*" "ultralytics==8.3.*" "torch==2.6.*"
 ```
 
-The experiments use the night subset of the
-[EuroCity Persons](https://eurocity-dataset.tudelft.nl/) dataset, which has its own licence and is not
-included here. Prepare it in YOLO format and set the paths in the `DATASETS` table at the top of
-`2_corrected_harness/runner.py`. Then, for example:
+**1. Make a training folder.** The code runs from its own folder, called `ROOT` here. Run these commands
+from the top of this repository:
 
 ```bash
-cd 2_corrected_harness
+export ROOT=/full/path/to/a/new/folder
+mkdir -p "$ROOT/project/work/results" "$ROOT/data/yolo/client_configs"
+cp -r 2_corrected_harness "$ROOT/project/harness"
+cp -r 1_audited_source/fl 1_audited_source/experiments "$ROOT/"
+cp 5_derived_results/federation_centre.json "$ROOT/project/work/results/"
+sed -i "s|/ANON/fl_hod|$ROOT|" "$ROOT"/project/harness/*.py
+```
+
+**2. Add the dataset.** The experiments use the night subset of the
+[EuroCity Persons](https://eurocity-dataset.tudelft.nl/) dataset, which has its own licence and is not
+included here. Convert it to YOLO format with one class, `pedestrian`.
+
+In `$ROOT/data/yolo/client_configs/`, write one file for each city: `client_budapest.yaml`,
+`client_koeln.yaml`, `client_leipzig.yaml`, `client_lyon.yaml`, `client_prague.yaml`,
+`client_roma.yaml` and `client_zagreb.yaml`. For example:
+
+```yaml
+path: /full/path/to/a/new/folder/data/yolo
+train: client_configs/client_budapest_train.txt   # one image path per line
+val: client_configs/client_budapest_val.txt
+nc: 1
+names: [pedestrian]
+```
+
+Write `ecp_global.yaml` in the same way for the pooled data. Its `val` entry lists the 580 validation
+images that score the aggregated model.
+
+**3. Make the start model.** The runs start from one shared model: YOLOv10-S with COCO weights, changed to
+one class by one epoch of training on the Leipzig client. Only `--head mismatched` starts from the COCO
+weights directly.
+
+```bash
+cd "$ROOT"
+python -c "
+from ultralytics import YOLO
+m = YOLO('yolov10s.pt')   # downloads the COCO weights
+m.train(data='data/yolo/client_configs/client_leipzig.yaml', epochs=1, imgsz=640, batch=4,
+        optimizer='AdamW', lr0=0.001, val=False, save=False, plots=False)
+m.save('project/work/yolov10s_nc1.pt')"
+```
+
+**4. Run.** For example:
+
+```bash
+cd "$ROOT/project/harness"
 python runner.py --strategy fedavg --dataset ecp --attack none --rounds 12 --seed 1 --tag fedavg_clean
 python runner.py --help   # all options
 ```
 
+The result is `$ROOT/project/work/results/runs/fedavg_clean.json`. Seven clients train at once on one GPU.
+On a smaller GPU, add `--gpu-frac 0.5` for two at once or `--gpu-frac 1.0` for one.
+
+The attack `norm_centre_spoof` needs one more file, `$ROOT/project/work/results/q6_norm_layer.json`. It holds
+the median update norm of a run without attack. The paper's runs used `{"median_norm": 68.81718}`.
+
 `client_fix.py` seeds the detector library's data loader from the run seed. The runs in
 `4_run_records/` used the library's fixed loader seed (Section 5.1 of the paper); to reproduce their
 data order exactly, disable the block in `client_fix.py` that patches `InfiniteDataLoader`.
+
+## Two details of the runs
+
+- **Every client counts the same in the average.** Each client reports a sample count of 100
+  (`1_audited_source/fl/client_yolo10s.py`, line 329), so the weights are equal. This holds for the audited
+  pipeline and for all 112 runs.
+- **The malicious clients do not share their updates.** Flower gives each simulated client its own copy of
+  the attack, so ALIE, IPM, Min-Max and Min-Sum each work from one update. This keeps the ALIE and Min-Sum
+  updates close to the honest one. The notes at the top of `2_corrected_harness/attacks_published.py` give
+  the details.
 
 ## Where the nine faults are
 

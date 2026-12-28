@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Published Byzantine attacks, implemented to their original specifications.
+Published Byzantine attacks on the parameters that malicious clients submit.
 
-All operate on the malicious clients' submitted parameter vectors and need only what a colluding
-group can observe: their own updates and the previous global model.
+An attack needs only the previous global model and the malicious clients' own honest updates. The benign
+statistics are estimated from those updates, the standard partial knowledge assumption, which is strictly
+weaker than full knowledge.
 
  ALIE Baruch et al., NeurIPS 2019: perturb the benign mean by z*sigma, sized so the
  perturbation stays inside the range a robust rule will accept.
@@ -14,9 +15,16 @@ group can observe: their own updates and the previous global model.
  maximum pairwise distance.
  MinSum same paper: the same search under the sum-of-squared-distances constraint.
 
-Colluders share information, so each is given the set of malicious updates for the round. Benign
-statistics are estimated from the colluders' own honest-training updates, the standard partial
-knowledge assumption, which is strictly weaker than full knowledge.
+In the simulation the malicious clients do not share their updates. Flower gives each client its own copy of
+the attack object, so the buffer below holds one update. Every run of these attacks in 4_run_records/ was
+made this way. One update has no spread to estimate, so at intensity 1.0 the code does the following:
+
+ ALIE takes 10% of each value's size as sigma, so it shifts each value by 15% of its size.
+ IPM submits the client's own update with the sign reversed.
+ MinMax moves the update by a distance equal to its own norm.
+ MinSum moves the update by the square root of its norm, about 12% of the norm in these runs.
+
+To let the malicious clients share, collect their updates at the server and craft the attack there.
 """
 from typing import List
 import numpy as np
@@ -35,7 +43,7 @@ def _unflat(v, ref):
 
 
 class _Collusive:
-    """Base: buffers the colluders' honest deltas for the round, then crafts one shared update."""
+    """Base: keeps up to n_malicious honest deltas and crafts from them. In the simulation it holds one."""
     name = "collusive"
 
     def __init__(self, attack_ratio=0.30, intensity=1.0, n_malicious=2, **kw):

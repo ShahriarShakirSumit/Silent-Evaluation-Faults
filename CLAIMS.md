@@ -23,7 +23,7 @@ Section numbers refer to the paper. "Verify" gives the command or the file to op
 | 5.4 | batch-norm re-estimation recovers 98.4% of a dead checkpoint; head recovers none | `5_derived_results/c3_healthy.json`, `c3_damaged.json` | `computed_values.py` -> `Cthree*` |
 | 5.4 | epoch sweep | `4_run_records/E{1,3,5}_{full,params}_s1.json` | Appendix E table |
 | 5.5 | brightness flooding: global -1.63, reported -6.23 | `4_run_records/G2_fedavg_*`, `S_fedavg_*` | `computed_values.py` -> `Bf*` |
-| 6 | eight rules under four attacks | `4_run_records/M_*.json` | `make_figures.py` -> `fig_attacks.pdf`; Appendix D table |
+| 6 | eight rules under four attacks | `4_run_records/M_*.json` | `make_figures.py` -> `fig_attacks.pdf`; Appendix C table |
 | 6 | the repairs, verified | `2_corrected_harness/` | `client_fix.py`, `model_fix.py`, `data_poison.py`, `runner.py` |
 | 7.1 | dose-response, 1.60 AP over the sweep | `4_run_records/C5_bf_i*.json` | `computed_values.py` -> `Dose*` |
 | 7.2 | backdoor ASR 95.53% naive, 52.13% specific | `4_run_records/A4_*.json`, `5_derived_results/a4_asr.json` | `computed_values.py` -> `Asr*` |
