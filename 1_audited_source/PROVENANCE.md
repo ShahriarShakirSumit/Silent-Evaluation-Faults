@@ -10,7 +10,7 @@ performed. It supports inspection of the nine faults reported in Section 4. It i
 
 The project was not under version control when the audit was performed. The artifact address in
 Section 3 of the paper identifies the snapshot. The archive contains no upstream history,
-tag, repository address, or licence file from which an earlier revision can be recovered.
+tag, or repository address from which an earlier revision can be recovered.
 
 The client source is the June 2026 state. The campaign logs in `original_logs/` record
 executions from 3 to 11 May 2026. The code that produced them differs from the June source in two
@@ -64,5 +64,4 @@ scripts need NumPy, SciPy, and Matplotlib, and no GPU.
 
 ## Licence
 
-This repository does not have a licence yet. Please contact the authors before you reuse the code or the
-run records.
+This repository is released under the MIT licence. See `LICENSE` in its top folder.

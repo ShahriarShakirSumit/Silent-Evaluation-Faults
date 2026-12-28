@@ -195,3 +195,8 @@ If you use this code or data, please cite the paper:
   url     = {https://openreview.net/forum?id=5KGwMSIngv}
 }
 ```
+
+## Licence
+
+The code and the run records are released under the [MIT licence](LICENSE). The EuroCity Persons dataset and
+the software packages named above have their own licences.
